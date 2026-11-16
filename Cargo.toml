@@ -1,0 +1,30 @@
+[package]
+name = "dwr"
+version = "0.9.0"
+edition = "2021"
+description = "dwr — dwl with Rust: dwl (dwm for Wayland) rewritten in Rust on wlroots 0.20, without Smithay"
+license = "GPL-3.0-only"
+build = "build.rs"
+
+[[bin]]
+name = "dwr"
+path = "src/main.rs"
+
+[features]
+default = ["xwayland"]
+xwayland = []
+
+[dependencies]
+libc = "0.2"
+
+[build-dependencies]
+bindgen = "0.72"
+pkg-config = "0.3"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+panic = "abort"
+
+[profile.dev]
+panic = "abort"
